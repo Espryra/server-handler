@@ -1,0 +1,15 @@
+services:
+  handler:
+    tty: true
+    build: .
+    networks:
+      - server-handler
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+      - ./data/:/data/:rw
+
+networks:
+  server-handler:
+    driver: bridge
+    ipam:
+      driver: default

@@ -1,0 +1,21 @@
+{
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/bun": "^1.4.4",
+    "@types/dockerode": "^4.0.2",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.72.0"
+  },
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "discord.js": "^14.27.0",
+    "dockerode": "^5.0.1"
+  },
+  "scripts": {
+    "check": "bunx tsc --noEmit && bunx eslint src/",
+    "database": "sqlite3 ./data/database.db"
+  }
+}
