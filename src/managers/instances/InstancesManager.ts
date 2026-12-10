@@ -1,7 +1,7 @@
+import * as fs from "fs";
 import DatabaseHandler from "../../core/database/DatabaseHandler";
 import Logger from "../../utils/Logger";
 import type { Instance, RestartEntry } from "./InstancesTypes";
-import * as fs from "fs";
 
 export default abstract class InstanceManager {
   public static GetAll(): Instance[] {
@@ -123,7 +123,6 @@ export default abstract class InstanceManager {
     }
     if (
       !fs.existsSync(`lib/templates/${template}/volume/`) ||
-      !fs.existsSync(`lib/templates/${template}/backups/`) ||
       !fs.existsSync(`lib/templates/${template}/restart_countdown.json`)
     ) {
       Logger.Warn(
