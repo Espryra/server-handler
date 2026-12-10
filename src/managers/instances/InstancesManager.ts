@@ -83,6 +83,11 @@ export default abstract class InstanceManager {
 
     try {
       transaction();
+
+      Logger.Success(
+        "instances",
+        `Created instance ${name} on port ${String(port)}.`,
+      );
     } catch (error) {
       if (fs.existsSync(`/data/instances/${name}`)) {
         fs.rmSync(`/data/instances/${name}`, { recursive: true, force: true });
