@@ -20,10 +20,6 @@ export default abstract class Config {
   public static DiscordRole(): string {
     const value = process.env.DISCORD_ROLE;
 
-    if (!value) {
-      throw new Error("DISCORD_ROLE is not set in environment.");
-    }
-
-    return value;
+    return value ?? "";
   }
 }

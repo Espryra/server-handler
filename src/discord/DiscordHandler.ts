@@ -170,8 +170,9 @@ export default class DiscordHandler {
     }
 
     const member = interaction.member as GuildMember;
+    const requiredRole = Config.DiscordRole();
 
-    if (!member.roles.cache.has(Config.DiscordRole())) {
+    if (requiredRole && !member.roles.cache.has(requiredRole)) {
       await interaction.deferReply({ flags: MessageFlags.Ephemeral });
       await interaction.editReply({
         content: "You do not have the permissions to use my commands.",
