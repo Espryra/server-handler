@@ -193,7 +193,7 @@ export default class DiscordHandler {
       return;
     }
 
-    const subcommand = interaction.options.getSubcommand();
+    const subcommand = interaction.options.getSubcommand(false);
 
     Logger.Info(
       "discord",
